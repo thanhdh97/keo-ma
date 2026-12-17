@@ -30,8 +30,6 @@
       --accent: #ff7fa3;
       --accent-dark: #eb5d86;
       --accent-soft: #ffe7ef;
-      --mint: #5bc7a4;
-      --amber: #ffaa4c;
       --shadow: 0 14px 36px rgba(176, 108, 126, 0.14);
       --radius: 22px;
     }
@@ -101,7 +99,6 @@
       padding: 16px;
     }
 
-    /* Stage Area */
     .stage-panel {
       display: flex;
       flex-direction: column;
@@ -148,7 +145,7 @@
       top: 12px;
       left: 12px;
       z-index: 4;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(244, 216, 223, 0.9);
       padding: 5px 11px;
       border-radius: 999px;
@@ -229,7 +226,6 @@
       flex: 1 1 130px;
     }
 
-    /* Controls Panel */
     .controls-panel {
       display: flex;
       flex-direction: column;
@@ -576,7 +572,7 @@
       </div>
 
       <div class="hint-box" id="modeHint">
-        💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo nhẹ để cảm nhận độ mềm mịn đàn hồi.
+        💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo căng má ra, thả tay để má bật nảy đàn hồi mềm mịn.
       </div>
     </aside>
   </main>
@@ -600,6 +596,8 @@
         mirror: false,
         sculpt: false,
         sound: true,
+
+        // Pointer & active grab state
         isPointerDown: false,
         isHovering: false,
         pointerId: null,
@@ -610,6 +608,19 @@
         startPy: 0.5,
         lastPx: 0.5,
         lastPy: 0.5,
+        grabActive: false,
+        grabPullX: 0,
+        grabPullY: 0,
+
+        // Animated virtual quick-pinch state
+        autoPinchActive: false,
+        autoPinchPullX: 0,
+        autoPinchPullY: 0,
+
+        // Extra lively wobble timer (for Rung Thạch, Thả Lò Xo, Bắn Thun release)
+        wobbleBoost: 0,
+
+        // Cursor spring animation
         cursorX: 0.5,
         cursorY: 0.5,
         cursorVx: 0,
@@ -617,6 +628,8 @@
         cursorVisible: 0,
         pinchAnim: 0,
         pinchVel: 0,
+
+        // Timers & flags
         lastTapTime: 0,
         lastPumpSound: 0,
         lastSwipeSound: 0,
@@ -628,11 +641,11 @@
       const MODE_INFO = {
         mochi: {
           badge: '🍡 Mochi Êm',
-          hint: '💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo nhẹ để cảm nhận độ mềm mịn đàn hồi.'
+          hint: '💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo căng má ra, thả tay để má bật nảy đàn hồi mềm mịn.'
         },
         rubber: {
           badge: '🪀 Bắn Thun',
-          hint: '💡 <strong>Bắn Thun:</strong> Kéo thật căng sẽ thấy rung nhẹ, thả tay để má bật nảy tưng tưng!'
+          hint: '💡 <strong>Bắn Thun:</strong> Kéo thật căng sẽ rung nhẹ, thả tay để má bật nảy lắc tưng tưng cực đã!'
         },
         pump: {
           badge: '🐹 Bơm Má',
@@ -640,7 +653,7 @@
         },
         jelly: {
           badge: '🍮 Lắc Thạch',
-          hint: '💡 <strong>Lắc Thạch:</strong> Chọc nhanh hoặc vuốt qua lại để tạo sóng thạch rung rinh khắp khuôn mặt.'
+          hint: '💡 <strong>Lắc Thạch:</strong> Chọc nhanh hoặc vuốt qua lại để tạo sóng thạch rung lắc khắp khuôn mặt.'
         }
       };
 
@@ -670,6 +683,18 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
+      // Cross-browser rounded rect helper (safe on older iOS/Safari)
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
       // ============================================================
       // 2. WEB AUDIO API SYNTHESIZER
       // ============================================================
@@ -693,7 +718,6 @@
         const now = ctx.currentTime;
 
         if (state.cursorMode === 'crab') {
-          // Crisp playful crab pincer clack
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -708,7 +732,6 @@
         }
 
         if (state.cursorMode === 'chopsticks') {
-          // Light wooden chopstick clink
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
@@ -723,7 +746,6 @@
         }
 
         if (state.cursorMode === 'paw') {
-          // Cute soft cat paw boop
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
@@ -738,7 +760,6 @@
           return;
         }
 
-        // Default soft mochi pinch pop
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -755,25 +776,35 @@
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const s = Math.min(1.5, Math.max(0.35, strength));
+        const s = Math.min(1.6, Math.max(0.35, strength));
 
         const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
         const gain = ctx.createGain();
-        osc.type = state.physicsMode === 'rubber' ? 'triangle' : 'sine';
 
-        const base = state.physicsMode === 'rubber' ? 190 : 240;
-        const peak = base + 240 * s;
+        const isRubber = state.physicsMode === 'rubber';
+        osc.type = isRubber ? 'triangle' : 'sine';
+        const base = isRubber ? 195 : 250;
+        const peak = base + 250 * s;
+
         osc.frequency.setValueAtTime(base, now);
-        osc.frequency.exponentialRampToValueAtTime(peak, now + 0.07);
-        osc.frequency.exponentialRampToValueAtTime(base * 0.85, now + 0.16);
-        osc.frequency.exponentialRampToValueAtTime(base * 1.25, now + 0.25);
+        osc.frequency.exponentialRampToValueAtTime(peak, now + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.24);
 
-        gain.gain.setValueAtTime(0.13 * Math.min(1, s), now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        lfo.frequency.setValueAtTime(isRubber ? 24 : 18, now);
+        lfoGain.gain.setValueAtTime(isRubber ? 65 * s : 35 * s, now);
+        lfoGain.gain.exponentialRampToValueAtTime(1, now + 0.34);
+
+        lfo.connect(lfoGain).connect(osc.frequency);
+        gain.gain.setValueAtTime(0.14 * Math.min(1, s), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isRubber ? 0.38 : 0.28));
 
         osc.connect(gain).connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.3);
+        lfo.start(now);
+        osc.stop(now + (isRubber ? 0.4 : 0.3));
+        lfo.stop(now + (isRubber ? 0.4 : 0.3));
       }
 
       function playPumpTick(level = 0.5) {
@@ -801,8 +832,7 @@
         if (!ctx) return;
         const now = ctx.currentTime;
 
-        // Airy whoosh noise
-        const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+        const bufferSize = Math.floor(ctx.sampleRate * 0.38);
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
@@ -814,34 +844,33 @@
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
         filter.frequency.setValueAtTime(1400, now);
-        filter.frequency.exponentialRampToValueAtTime(260, now + 0.32);
+        filter.frequency.exponentialRampToValueAtTime(240, now + 0.35);
         filter.Q.value = 3.5;
 
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.37);
 
         noise.connect(filter).connect(gain).connect(ctx.destination);
         noise.start(now);
 
-        // Comical pitch drop whistle
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(135, now + 0.28);
-        og.gain.setValueAtTime(0.1, now);
-        og.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(125, now + 0.32);
+        og.gain.setValueAtTime(0.11, now);
+        og.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc.connect(og).connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.31);
+        osc.stop(now + 0.35);
       }
 
       function playJellySound() {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        if (now - state.lastSwipeSound < 0.14) return;
+        if (now - state.lastSwipeSound < 0.13) return;
         state.lastSwipeSound = now;
 
         const osc = ctx.createOscillator();
@@ -850,39 +879,48 @@
         const gain = ctx.createGain();
 
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(260, now);
-        lfo.frequency.setValueAtTime(22, now);
-        lfoGain.gain.setValueAtTime(55, now);
+        osc.frequency.setValueAtTime(255, now);
+        lfo.frequency.setValueAtTime(21, now);
+        lfoGain.gain.setValueAtTime(65, now);
+        lfoGain.gain.exponentialRampToValueAtTime(4, now + 0.36);
 
         lfo.connect(lfoGain).connect(osc.frequency);
-        gain.gain.setValueAtTime(0.11, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
 
         osc.connect(gain).connect(ctx.destination);
         osc.start(now);
         lfo.start(now);
-        osc.stop(now + 0.3);
-        lfo.stop(now + 0.3);
+        osc.stop(now + 0.4);
+        lfo.stop(now + 0.4);
       }
 
       function playBigSpringSound() {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const freqs = [200, 310, 460];
-        freqs.forEach((f, idx) => {
+        [190, 305, 455].forEach((f, idx) => {
           const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
           const gain = ctx.createGain();
           osc.type = idx === 0 ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(f, now);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.9, now + 0.08);
-          osc.frequency.exponentialRampToValueAtTime(f * 0.9, now + 0.22);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + 0.34);
-          gain.gain.setValueAtTime(0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.85, now + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.05, now + 0.4);
+
+          lfo.frequency.setValueAtTime(20 + idx * 3, now);
+          lfoGain.gain.setValueAtTime(48, now);
+          lfoGain.gain.exponentialRampToValueAtTime(2, now + 0.44);
+          lfo.connect(lfoGain).connect(osc.frequency);
+
+          gain.gain.setValueAtTime(0.095, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
           osc.connect(gain).connect(ctx.destination);
           osc.start(now);
-          osc.stop(now + 0.44);
+          lfo.start(now);
+          osc.stop(now + 0.48);
+          lfo.stop(now + 0.48);
         });
       }
 
@@ -942,6 +980,14 @@
       const vx = new Float32Array(VERT_COUNT);
       const vy = new Float32Array(VERT_COUNT);
       const edgeMask = new Float32Array(VERT_COUNT);
+
+      // Grab influence weights (computed on pointerdown so cheeks stay stretched while held!)
+      const grabW = new Float32Array(VERT_COUNT);
+      const mirrorW = new Float32Array(VERT_COUNT);
+      // Virtual auto-pinch weights (for quick 🤏 Véo 2 Má button)
+      const autoLeftW = new Float32Array(VERT_COUNT);
+      const autoRightW = new Float32Array(VERT_COUNT);
+
       const posBufferData = new Float32Array(VERT_COUNT * 2);
       const uvBufferData = new Float32Array(VERT_COUNT * 2);
 
@@ -955,7 +1001,7 @@
           uvBufferData[idx * 2] = u;
           uvBufferData[idx * 2 + 1] = v;
 
-          // Smooth falloff to 0 on borders so edges stay cleanly pinned
+          // Smooth falloff to 0 on image borders
           const ex = Math.min(u, 1 - u);
           const ey = Math.min(v, 1 - v);
           const margin = 0.055;
@@ -1044,26 +1090,22 @@
         ctx.clearRect(0, 0, W, H);
 
         if (kind === 'mochi') {
-          // Soft pastel strawberry cream background
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, W * 0.72);
           bg.addColorStop(0, '#fff9fb');
           bg.addColorStop(1, '#ffd9e5');
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, W, H);
 
-          // Decorative pastel dots
           ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
           [[140, 170, 26], [870, 190, 22], [160, 820, 20], [850, 790, 28]].forEach(([x, y, r]) => {
             ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
           });
 
-          // Soft shadow under mochi
           ctx.fillStyle = 'rgba(210, 130, 155, 0.2)';
           ctx.beginPath();
           ctx.ellipse(W * 0.5, H * 0.82, 310, 42, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Cute bunny ears
           ctx.lineWidth = 18;
           ctx.strokeStyle = '#5a3d35';
           ctx.fillStyle = '#fffdf9';
@@ -1082,7 +1124,6 @@
             ctx.restore();
           });
 
-          // Mochi plump body/head
           ctx.beginPath();
           ctx.moveTo(W * 0.5, H * 0.24);
           ctx.bezierCurveTo(W * 0.82, H * 0.24, W * 0.86, H * 0.62, W * 0.80, H * 0.74);
@@ -1097,7 +1138,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Rosy plump cheeks
           [-1, 1].forEach(dir => {
             const cx = W * 0.5 + dir * 188;
             const cy = H * 0.59;
@@ -1110,7 +1150,6 @@
             ctx.fill();
           });
 
-          // Glossy eyes
           [-1, 1].forEach(dir => {
             const ex = W * 0.5 + dir * 116;
             const ey = H * 0.51;
@@ -1127,7 +1166,6 @@
             ctx.fill();
           });
 
-          // Cute :3 mouth
           ctx.strokeStyle = '#5a3d35';
           ctx.lineWidth = 13;
           ctx.lineCap = 'round';
@@ -1139,7 +1177,6 @@
           ctx.stroke();
 
         } else if (kind === 'cat') {
-          // Warm peach cream background
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, W * 0.72);
           bg.addColorStop(0, '#fffaf0');
           bg.addColorStop(1, '#ffe0b8');
@@ -1150,7 +1187,6 @@
           ctx.strokeStyle = '#5c3926';
           ctx.lineJoin = 'round';
 
-          // Cat ears
           [-1, 1].forEach(dir => {
             ctx.fillStyle = '#ffa654';
             ctx.beginPath();
@@ -1169,7 +1205,6 @@
             ctx.fill();
           });
 
-          // Chubby round cat face
           const faceGrad = ctx.createRadialGradient(W * 0.45, H * 0.42, 70, W * 0.5, H * 0.54, 370);
           faceGrad.addColorStop(0, '#ffbd75');
           faceGrad.addColorStop(1, '#f79545');
@@ -1178,21 +1213,17 @@
           ctx.ellipse(W * 0.5, H * 0.55, 345, 295, 0, 0, Math.PI * 2);
           ctx.fill(); ctx.stroke();
 
-          // Cream lower face / cheeks
           ctx.fillStyle = '#fff5e6';
           ctx.beginPath();
           ctx.ellipse(W * 0.5, H * 0.65, 225, 145, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Tabby forehead stripes
           ctx.fillStyle = '#d96e26';
           [[-58, 280, 26, 76], [0, 265, 30, 92], [58, 280, 26, 76]].forEach(([ox2, y, w, h]) => {
-            ctx.beginPath();
-            ctx.roundRect(W * 0.5 + ox2 - w / 2, y, w, h, 14);
+            drawRoundRect(ctx, W * 0.5 + ox2 - w / 2, y, w, h, 14);
             ctx.fill();
           });
 
-          // Rosy cheeks
           [-1, 1].forEach(dir => {
             const cx = W * 0.5 + dir * 205;
             const cy = H * 0.61;
@@ -1203,7 +1234,6 @@
             ctx.beginPath(); ctx.ellipse(cx, cy, 76, 54, 0, 0, Math.PI * 2); ctx.fill();
           });
 
-          // Eyes
           [-1, 1].forEach(dir => {
             const ex = W * 0.5 + dir * 124;
             const ey = H * 0.51;
@@ -1213,7 +1243,6 @@
             ctx.beginPath(); ctx.arc(ex - 9, ey - 10, 11, 0, Math.PI * 2); ctx.fill();
           });
 
-          // Pink nose & cat mouth
           ctx.fillStyle = '#ff7b93';
           ctx.beginPath();
           ctx.moveTo(W * 0.5 - 24, H * 0.57);
@@ -1236,7 +1265,6 @@
           ctx.arc(W * 0.5 + 28, H * 0.63, 28, 0.1 * Math.PI, Math.PI);
           ctx.stroke();
 
-          // Whiskers
           ctx.lineWidth = 10;
           [-1, 1].forEach(dir => {
             [-26, 4, 34].forEach((dy2, i) => {
@@ -1248,7 +1276,6 @@
           });
 
         } else {
-          // Shiba Inu on soft mint-sky pastel background
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, W * 0.72);
           bg.addColorStop(0, '#f3fffb');
           bg.addColorStop(1, '#c8f0e4');
@@ -1259,7 +1286,6 @@
           ctx.strokeStyle = '#573a29';
           ctx.lineJoin = 'round';
 
-          // Shiba ears
           [-1, 1].forEach(dir => {
             ctx.fillStyle = '#e89d50';
             ctx.beginPath();
@@ -1278,7 +1304,6 @@
             ctx.fill();
           });
 
-          // Fluffy wide Shiba head
           ctx.fillStyle = '#efa658';
           ctx.beginPath();
           ctx.moveTo(W * 0.5, H * 0.24);
@@ -1289,7 +1314,6 @@
           ctx.closePath();
           ctx.fill(); ctx.stroke();
 
-          // Cream Shiba mask (cheeks + snout)
           ctx.fillStyle = '#fff8ec';
           ctx.beginPath();
           ctx.moveTo(W * 0.5, H * 0.50);
@@ -1300,7 +1324,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Cute cream Shiba eyebrows
           ctx.fillStyle = '#fff8ec';
           [-1, 1].forEach(dir => {
             ctx.beginPath();
@@ -1308,7 +1331,6 @@
             ctx.fill();
           });
 
-          // Rosy cheeks
           [-1, 1].forEach(dir => {
             const cx = W * 0.5 + dir * 214;
             const cy = H * 0.63;
@@ -1319,7 +1341,6 @@
             ctx.beginPath(); ctx.ellipse(cx, cy, 78, 56, 0, 0, Math.PI * 2); ctx.fill();
           });
 
-          // Eyes
           [-1, 1].forEach(dir => {
             const ex = W * 0.5 + dir * 116;
             const ey = H * 0.50;
@@ -1329,7 +1350,6 @@
             ctx.beginPath(); ctx.arc(ex - 8, ey - 10, 10, 0, Math.PI * 2); ctx.fill();
           });
 
-          // Button nose & happy tongue
           ctx.fillStyle = '#3d261d';
           ctx.beginPath();
           ctx.ellipse(W * 0.5, H * 0.585, 34, 24, 0, 0, Math.PI * 2);
@@ -1369,7 +1389,6 @@
           const H = texCanvas.height;
           texCtx.clearRect(0, 0, W, H);
 
-          // Soft blurred backdrop so portrait/landscape photos never crop faces or leave harsh bars
           const coverScale = Math.max(W / img.width, H / img.height);
           const cw = img.width * coverScale;
           const ch = img.height * coverScale;
@@ -1378,7 +1397,6 @@
           texCtx.drawImage(img, (W - cw) / 2, (H - ch) / 2, cw, ch);
           texCtx.restore();
 
-          // Sharp centered image
           const containScale = Math.min(W / img.width, H / img.height);
           const dw = img.width * containScale;
           const dh = img.height * containScale;
@@ -1398,7 +1416,7 @@
       }
 
       // ============================================================
-      // 5. SPRING & SOFT-BODY PHYSICS SIMULATION
+      // 5. ELASTIC SOFT-BODY & JELLY WOBBLE PHYSICS ENGINE
       // ============================================================
       function updateBurstButtons() {
         btnReleaseSpring.disabled = !state.hasHeldOffset;
@@ -1406,81 +1424,87 @@
       }
 
       function resetMesh(instant = false) {
+        state.grabActive = false;
+        state.autoPinchActive = false;
+        grabW.fill(0);
+        mirrorW.fill(0);
         if (instant) {
           dx.fill(0); dy.fill(0);
           hx.fill(0); hy.fill(0);
           vx.fill(0); vy.fill(0);
+          state.wobbleBoost = 0;
         } else {
           hx.fill(0); hy.fill(0);
+          state.wobbleBoost = 1.0;
         }
         state.hasHeldOffset = false;
         state.hasPumped = false;
         updateBurstButtons();
       }
 
-      function applyDragAt(cx, cy, moveX, moveY, isMirrorCopy) {
-        const mode = state.physicsMode;
-        const radius = mode === 'rubber' ? 0.24 : (mode === 'jelly' ? 0.26 : 0.21);
-        const r2 = radius * radius;
-        const mult = mode === 'rubber' ? 1.32 : 1.05;
+      function softClampPull(val, maxPull) {
+        return Math.tanh(val / maxPull) * maxPull;
+      }
 
+      function buildGrabWeights(cx, cy, radius, useMirror) {
+        const inv2Sigma2 = 1 / (2 * radius * radius * 0.34);
+        const mx = 1 - cx;
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const px = ox[k] + dx[k];
+          const py = oy[k] + dy[k];
+          const rx = px - cx;
+          const ry = py - cy;
+          const d2 = rx * rx + ry * ry;
+          grabW[k] = d2 < radius * radius * 2.8 ? Math.exp(-d2 * inv2Sigma2) * edgeMask[k] : 0;
+
+          if (useMirror) {
+            const mrx = px - mx;
+            const md2 = mrx * mrx + ry * ry;
+            mirrorW[k] = md2 < radius * radius * 2.8 ? Math.exp(-md2 * inv2Sigma2) * edgeMask[k] : 0;
+          } else {
+            mirrorW[k] = 0;
+          }
+        }
+      }
+
+      function applyJellyImpulse(cx, cy, impX, impY, radius = 0.28) {
+        const inv2Sigma2 = 1 / (2 * radius * radius * 0.42);
         for (let k = 0; k < VERT_COUNT; k++) {
           const ex = ox[k] + dx[k] - cx;
           const ey = oy[k] + dy[k] - cy;
-          const dist2 = ex * ex + ey * ey;
-          if (dist2 > r2 * 2.2) continue;
-
-          const falloff = Math.exp(-dist2 / (r2 * 0.55)) * edgeMask[k];
-          if (falloff < 0.002) continue;
-
-          if (mode === 'jelly') {
-            vx[k] += moveX * falloff * 38;
-            vy[k] += moveY * falloff * 38;
-            dx[k] += moveX * falloff * 0.35;
-            dy[k] += moveY * falloff * 0.35;
-          } else {
-            const addX = moveX * falloff * mult;
-            const addY = moveY * falloff * mult;
-            dx[k] += addX;
-            dy[k] += addY;
-            vx[k] += moveX * falloff * 14;
-            vy[k] += moveY * falloff * 14;
-
-            if (state.sculpt) {
-              hx[k] = Math.max(-0.32, Math.min(0.32, hx[k] + addX * 0.92));
-              hy[k] = Math.max(-0.32, Math.min(0.32, hy[k] + addY * 0.92));
-              if (!isMirrorCopy) {
-                state.hasHeldOffset = true;
-              }
-            }
-          }
+          const d2 = ex * ex + ey * ey;
+          if (d2 > radius * radius * 3.0) continue;
+          const w = Math.exp(-d2 * inv2Sigma2) * edgeMask[k];
+          vx[k] += impX * w;
+          vy[k] += impY * w;
+          dx[k] = Math.max(-0.38, Math.min(0.38, dx[k] + impX * w * 0.012));
+          dy[k] = Math.max(-0.38, Math.min(0.38, dy[k] + impY * w * 0.012));
         }
-        if (state.sculpt) updateBurstButtons();
+        state.wobbleBoost = Math.max(state.wobbleBoost, 1.4);
       }
 
       function applyPumpAt(cx, cy, dt) {
-        const radius = 0.23;
+        const radius = 0.24;
         const r2 = radius * radius;
-        const strength = 0.34 * dt;
+        const strength = 0.36 * dt;
 
         for (let k = 0; k < VERT_COUNT; k++) {
           const rx = ox[k] - cx;
           const ry = oy[k] - cy;
           const dist2 = rx * rx + ry * ry;
-          if (dist2 > r2 * 2.2 || dist2 < 1e-6) continue;
+          if (dist2 > r2 * 2.3 || dist2 < 1e-6) continue;
 
           const dist = Math.sqrt(dist2);
           const falloff = Math.exp(-dist2 / (r2 * 0.52)) * edgeMask[k];
           const nx = rx / dist;
           const ny = ry / dist;
-          // Radial swell strongest around mid-ring so the center puffs smoothly
           const ring = Math.sin(Math.min(1, dist / radius) * Math.PI);
           const push = strength * falloff * (0.45 + 0.85 * ring);
 
-          hx[k] = Math.max(-0.26, Math.min(0.26, hx[k] + nx * push));
-          hy[k] = Math.max(-0.26, Math.min(0.26, hy[k] + ny * push));
-          vx[k] += nx * push * 16;
-          vy[k] += ny * push * 16;
+          hx[k] = Math.max(-0.27, Math.min(0.27, hx[k] + nx * push));
+          hy[k] = Math.max(-0.27, Math.min(0.27, hy[k] + ny * push));
+          vx[k] += nx * push * 18;
+          vy[k] += ny * push * 18;
         }
         state.hasPumped = true;
         state.hasHeldOffset = true;
@@ -1490,13 +1514,16 @@
       function deflatePumped() {
         if (!state.hasPumped && !state.hasHeldOffset) return;
         for (let k = 0; k < VERT_COUNT; k++) {
-          vx[k] -= hx[k] * 18;
-          vy[k] -= hy[k] * 18;
+          // Strong inward flutter + wobble on deflate
+          const flutter = Math.sin((ox[k] + oy[k]) * 26) * 0.16 * edgeMask[k];
+          vx[k] += (-hx[k] * 26) + flutter * (Math.abs(hx[k]) + Math.abs(hy[k]) > 0.005 ? 1 : 0);
+          vy[k] += (-hy[k] * 26) - flutter * (Math.abs(hx[k]) + Math.abs(hy[k]) > 0.005 ? 1 : 0);
           hx[k] = 0;
           hy[k] = 0;
         }
         state.hasPumped = false;
         state.hasHeldOffset = false;
+        state.wobbleBoost = 1.8;
         updateBurstButtons();
         playDeflateSound();
       }
@@ -1504,23 +1531,23 @@
       function releaseAllSprings() {
         if (!state.hasHeldOffset) return;
         for (let k = 0; k < VERT_COUNT; k++) {
-          vx[k] -= hx[k] * 24;
-          vy[k] -= hy[k] * 24;
+          vx[k] -= hx[k] * 28;
+          vy[k] -= hy[k] * 28;
           hx[k] = 0;
           hy[k] = 0;
         }
         state.hasHeldOffset = false;
         state.hasPumped = false;
+        state.wobbleBoost = 2.0;
         updateBurstButtons();
         playBigSpringSound();
       }
 
       function stepPhysics(dt, timeSec) {
         const mode = state.physicsMode;
-        const stiffness = mode === 'rubber' ? 245 : (mode === 'jelly' ? 110 : 145);
-        const neighborK = mode === 'jelly' ? 135 : (mode === 'rubber' ? 68 : 95);
-        const dampingBase = mode === 'jelly' ? 0.945 : (mode === 'rubber' ? 0.912 : 0.845);
-        const damp = Math.pow(dampingBase, dt * 60);
+        if (state.wobbleBoost > 0) {
+          state.wobbleBoost = Math.max(0, state.wobbleBoost - dt);
+        }
 
         // Continuous pump while holding in pump mode
         if (state.isPointerDown && mode === 'pump') {
@@ -1529,76 +1556,183 @@
           playPumpTick(0.6);
         }
 
-        // Rubber tension micro-vibration when stretched far
-        if (state.isPointerDown && mode === 'rubber') {
-          const pullDist = Math.hypot(state.px - state.startPx, state.py - state.startPy);
-          if (pullDist > 0.08) {
-            const vib = Math.min(0.0045, (pullDist - 0.08) * 0.018);
-            const jitterX = Math.sin(timeSec * 92) * vib;
-            const jitterY = Math.cos(timeSec * 84) * vib;
-            applyDragAt(state.px, state.py, jitterX, jitterY, false);
-            if (state.mirror) applyDragAt(1 - state.px, state.py, -jitterX, jitterY, true);
+        // Compute rubber tension micro-quiver while stretched
+        let quiverX = 0;
+        let quiverY = 0;
+        if (state.grabActive && mode === 'rubber') {
+          const pullMag = Math.hypot(state.grabPullX, state.grabPullY);
+          if (pullMag > 0.06) {
+            const amp = Math.min(0.011, (pullMag - 0.06) * 0.045);
+            quiverX = Math.sin(timeSec * 96) * amp;
+            quiverY = Math.cos(timeSec * 88) * amp;
           }
         }
 
-        // Integrate vertices (skip outermost border ring)
-        for (let j = 1; j < GRID; j++) {
-          const row = j * VERTS_PER_ROW;
-          for (let i = 1; i < GRID; i++) {
-            const k = row + i;
-            const avgDx = (dx[k - 1] + dx[k + 1] + dx[k - VERTS_PER_ROW] + dx[k + VERTS_PER_ROW]) * 0.25;
-            const avgDy = (dy[k - 1] + dy[k + 1] + dy[k - VERTS_PER_ROW] + dy[k + VERTS_PER_ROW]) * 0.25;
-
-            const ax = (hx[k] - dx[k]) * stiffness + (avgDx - dx[k]) * neighborK;
-            const ay = (hy[k] - dy[k]) * stiffness + (avgDy - dy[k]) * neighborK;
-
-            vx[k] = (vx[k] + ax * dt) * damp;
-            vy[k] = (vy[k] + ay * dt) * damp;
-          }
+        // Physics parameters tuned for rich, juicy bounce & wobble ("hiệu ứng lắc")
+        const isJellyActive = (mode === 'jelly' || state.wobbleBoost > 0.05);
+        const stiffness = mode === 'rubber' ? 305 : (mode === 'jelly' ? 130 : 205);
+        const neighborK = mode === 'jelly' ? 255 : (mode === 'rubber' ? 140 : 165);
+        let dampPerFrame = mode === 'jelly' ? 0.968 : (mode === 'rubber' ? 0.955 : 0.922);
+        if (state.wobbleBoost > 0.05) {
+          dampPerFrame = Math.max(dampPerFrame, 0.964);
+        }
+        // Slightly calmer while actively holding so pulling feels plush and controlled
+        if (state.grabActive) {
+          dampPerFrame = Math.min(dampPerFrame, 0.89);
         }
 
-        for (let j = 1; j < GRID; j++) {
-          const row = j * VERTS_PER_ROW;
-          for (let i = 1; i < GRID; i++) {
-            const k = row + i;
-            dx[k] = Math.max(-0.42, Math.min(0.42, dx[k] + vx[k] * dt));
-            dy[k] = Math.max(-0.42, Math.min(0.42, dy[k] + vy[k] * dt));
+        const subSteps = 2;
+        const subDt = dt / subSteps;
+        const subDamp = Math.pow(dampPerFrame, subDt * 60);
+        const grabStrength = mode === 'rubber' ? 420 : 340;
+
+        for (let step = 0; step < subSteps; step++) {
+          for (let j = 1; j < GRID; j++) {
+            const row = j * VERTS_PER_ROW;
+            for (let i = 1; i < GRID; i++) {
+              const k = row + i;
+
+              // Base rest target (sculpt/pump offset + optional active hold pull)
+              let targetX = hx[k];
+              let targetY = hy[k];
+              let localStiff = stiffness;
+
+              if (state.grabActive) {
+                const gw = grabW[k];
+                const mw = mirrorW[k];
+                if (gw > 0.001 || mw > 0.001) {
+                  const pullX = state.grabPullX + quiverX;
+                  const pullY = state.grabPullY + quiverY;
+                  targetX += pullX * gw - pullX * mw;
+                  targetY += pullY * gw + pullY * mw;
+                  localStiff = stiffness + Math.min(1, gw + mw) * grabStrength;
+                }
+              }
+
+              if (state.autoPinchActive) {
+                const lw = autoLeftW[k];
+                const rw = autoRightW[k];
+                if (lw > 0.001 || rw > 0.001) {
+                  targetX += -state.autoPinchPullX * lw + state.autoPinchPullX * rw;
+                  targetY += state.autoPinchPullY * (lw + rw);
+                  localStiff = stiffness + Math.min(1, lw + rw) * 340;
+                }
+              }
+
+              // Neighbor Laplacian for soft-body skin tension & travelling jelly waves
+              const avgDx = (dx[k - 1] + dx[k + 1] + dx[k - VERTS_PER_ROW] + dx[k + VERTS_PER_ROW]) * 0.25;
+              const avgDy = (dy[k - 1] + dy[k + 1] + dy[k - VERTS_PER_ROW] + dy[k + VERTS_PER_ROW]) * 0.25;
+
+              const ax = (targetX - dx[k]) * localStiff + (avgDx - dx[k]) * neighborK;
+              const ay = (targetY - dy[k]) * localStiff + (avgDy - dy[k]) * neighborK;
+
+              vx[k] = (vx[k] + ax * subDt) * subDamp;
+              vy[k] = (vy[k] + ay * subDt) * subDamp;
+            }
+          }
+
+          for (let j = 1; j < GRID; j++) {
+            const row = j * VERTS_PER_ROW;
+            for (let i = 1; i < GRID; i++) {
+              const k = row + i;
+              dx[k] = Math.max(-0.42, Math.min(0.42, dx[k] + vx[k] * subDt));
+              dy[k] = Math.max(-0.42, Math.min(0.42, dy[k] + vy[k] * subDt));
+            }
           }
         }
       }
 
       // ============================================================
-      // 6. QUICK FUN ACTIONS
+      // 6. QUICK FUN ACTIONS (VÉO 2 MÁ, MÁ BÁNH BAO, RUNG THẠCH)
       // ============================================================
+      let autoPinchRaf = null;
       function triggerQuickPinch() {
+        if (autoPinchRaf) cancelAnimationFrame(autoPinchRaf);
         playGrabSound();
-        for (let step = 0; step < 5; step++) {
-          setTimeout(() => {
-            applyDragAt(0.28, 0.60, -0.024, 0.006, false);
-            applyDragAt(0.72, 0.60, 0.024, 0.006, true);
-          }, step * 28);
+
+        const radius = 0.21;
+        const inv2Sigma2 = 1 / (2 * radius * radius * 0.34);
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const lx = ox[k] - 0.30;
+          const rx = ox[k] - 0.70;
+          const cy = oy[k] - 0.60;
+          const ld2 = lx * lx + cy * cy;
+          const rd2 = rx * rx + cy * cy;
+          autoLeftW[k] = ld2 < radius * radius * 2.8 ? Math.exp(-ld2 * inv2Sigma2) * edgeMask[k] : 0;
+          autoRightW[k] = rd2 < radius * radius * 2.8 ? Math.exp(-rd2 * inv2Sigma2) * edgeMask[k] : 0;
         }
-        setTimeout(() => playReleaseSound(1.0), 210);
+
+        state.autoPinchActive = true;
+        const t0 = performance.now();
+        const pullDur = 240;
+        const holdDur = 140;
+
+        function tick(now) {
+          const elapsed = now - t0;
+          if (elapsed < pullDur) {
+            const p = elapsed / pullDur;
+            const ease = 1 - Math.pow(1 - p, 3);
+            state.autoPinchPullX = 0.16 * ease;
+            state.autoPinchPullY = 0.025 * ease;
+            autoPinchRaf = requestAnimationFrame(tick);
+          } else if (elapsed < pullDur + holdDur) {
+            state.autoPinchPullX = 0.16;
+            state.autoPinchPullY = 0.025;
+            autoPinchRaf = requestAnimationFrame(tick);
+          } else {
+            // Snap release both cheeks for a super bouncy mochi wobble!
+            state.autoPinchActive = false;
+            for (let k = 0; k < VERT_COUNT; k++) {
+              vx[k] += (autoLeftW[k] - autoRightW[k]) * 1.15;
+            }
+            state.wobbleBoost = 1.6;
+            playReleaseSound(1.25);
+            autoPinchRaf = null;
+          }
+        }
+        autoPinchRaf = requestAnimationFrame(tick);
       }
 
       function triggerQuickBao() {
         for (let step = 0; step < 8; step++) {
           setTimeout(() => {
-            applyPumpAt(0.30, 0.61, 0.075);
-            applyPumpAt(0.70, 0.61, 0.075);
+            applyPumpAt(0.30, 0.61, 0.08);
+            applyPumpAt(0.70, 0.61, 0.08);
             playPumpTick(step / 8);
           }, step * 35);
         }
+        state.wobbleBoost = 1.3;
       }
 
       function triggerQuickJelly() {
         playJellySound();
+        state.wobbleBoost = 2.6;
+
+        // Primary whole-face pudding shear + radial ripple wobble
         for (let k = 0; k < VERT_COUNT; k++) {
-          const wave = Math.sin(oy[k] * Math.PI * 3.0) * edgeMask[k];
-          const waveY = Math.cos(ox[k] * Math.PI * 2.5) * edgeMask[k];
-          vx[k] += wave * 1.45;
-          vy[k] += waveY * 0.75;
+          const cx = ox[k] - 0.5;
+          const cy = oy[k] - 0.5;
+          const dist = Math.hypot(cx, cy);
+          const centerEnv = Math.exp(-dist * dist * 4.5) * edgeMask[k];
+          const ripple = Math.sin(dist * 24) * edgeMask[k];
+          const shearX = Math.sin(oy[k] * Math.PI * 2.6) * edgeMask[k];
+          const shearY = Math.cos(ox[k] * Math.PI * 2.2) * edgeMask[k];
+
+          vx[k] += (shearX * 1.9 + centerEnv * 2.1 + ripple * 0.75);
+          vy[k] += (shearY * 1.15 - ripple * 0.65);
         }
+
+        // Secondary counter-wave pulse for rich multi-beat pudding jiggle
+        setTimeout(() => {
+          for (let k = 0; k < VERT_COUNT; k++) {
+            const cx = ox[k] - 0.5;
+            const cy = oy[k] - 0.5;
+            const dist = Math.hypot(cx, cy);
+            const centerEnv = Math.exp(-dist * dist * 4.2) * edgeMask[k];
+            vx[k] -= centerEnv * 1.6;
+            vy[k] += Math.sin(cx * Math.PI * 3.0) * edgeMask[k] * 1.05;
+          }
+        }, 135);
       }
 
       // ============================================================
@@ -1610,7 +1744,6 @@
         state.pinchVel = (state.pinchVel + pForce * dt) * Math.pow(0.72, dt * 60);
         state.pinchAnim += state.pinchVel * dt;
 
-        // Smooth follow for lively tilt
         const prevX = state.cursorX;
         const prevY = state.cursorY;
         const follow = 1 - Math.exp(-34 * dt);
@@ -1638,7 +1771,7 @@
         ctx.strokeStyle = '#5c3d2e';
         ctx.lineWidth = 8;
 
-        // Top chubby finger (pointing right to hotspot 0,0)
+        // Top chubby finger
         ctx.save();
         ctx.translate(-56, -2);
         ctx.rotate(-openAngle);
@@ -1677,7 +1810,7 @@
         ctx.fill();
         ctx.stroke();
 
-        // Soft glossy highlight inside hand circle
+        // Soft highlight
         ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
         ctx.beginPath();
         ctx.ellipse(-74, -12, 12, 8, -0.4, 0, Math.PI * 2);
@@ -1694,7 +1827,6 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        // Little cute claws peek out when pressing
         if (p > 0.25) {
           ctx.fillStyle = '#fffdf8';
           const clawLen = (p - 0.25) * 14;
@@ -1710,14 +1842,12 @@
           });
         }
 
-        // Chubby paw silhouette
         ctx.fillStyle = '#fff7ee';
         ctx.beginPath();
         ctx.ellipse(0, 16, 34, 30, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        // Toe bumps
         [[-22, -12, 13], [0, -19, 14], [22, -12, 13]].forEach(([x, y, r]) => {
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -1725,19 +1855,16 @@
           ctx.stroke();
         });
 
-        // Clean inner fill over seams
         ctx.fillStyle = '#fff7ee';
         ctx.beginPath();
         ctx.ellipse(0, 14, 30, 26, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Pink main pad
         ctx.fillStyle = '#ff9eb8';
         ctx.beginPath();
         ctx.ellipse(0, 16, 17, 13, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Pink toe beans
         [[-18, -8, 7.5], [0, -14, 8], [18, -8, 7.5]].forEach(([x, y, r]) => {
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -1753,14 +1880,11 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        // Small wrist joint
         ctx.fillStyle = '#ff725e';
-        ctx.beginPath();
-        ctx.roundRect(-64, -12, 24, 24, 10);
+        drawRoundRect(ctx, -64, -12, 24, 24, 10);
         ctx.fill();
         ctx.stroke();
 
-        // Upper curved claw
         ctx.save();
         ctx.translate(-44, -2);
         ctx.rotate(-open);
@@ -1772,14 +1896,12 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        // Highlight
         ctx.fillStyle = 'rgba(255,255,255,0.32)';
         ctx.beginPath();
         ctx.ellipse(22, -19, 10, 4.5, -0.35, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // Lower curved claw
         ctx.save();
         ctx.translate(-44, 2);
         ctx.rotate(open);
@@ -1802,7 +1924,6 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
 
-        // Top stick
         ctx.save();
         ctx.translate(92, -32);
         ctx.rotate(open);
@@ -1815,7 +1936,6 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        // Cute pastel pink grip band
         ctx.fillStyle = '#ff98b6';
         ctx.beginPath();
         ctx.moveTo(-22, 0);
@@ -1827,7 +1947,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Bottom stick
         ctx.save();
         ctx.translate(92, -16);
         ctx.rotate(-open * 0.55);
@@ -1863,7 +1982,6 @@
         if (mirrored) ctx.scale(-1, 1);
         ctx.rotate(tilt);
 
-        // Subtle soft shadow
         ctx.shadowColor = 'rgba(92, 61, 46, 0.22)';
         ctx.shadowBlur = 10;
         ctx.shadowOffsetY = 4;
@@ -1904,7 +2022,7 @@
       stageWrap.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         e.preventDefault();
-        stageWrap.setPointerCapture(e.pointerId);
+        try { stageWrap.setPointerCapture(e.pointerId); } catch (_) {}
 
         const { x, y } = getNormCoords(e);
         const now = performance.now();
@@ -1929,10 +2047,17 @@
 
         playGrabSound();
 
-        // Immediate poke wave in jelly mode
-        if (state.physicsMode === 'jelly') {
-          applyDragAt(x, y, (Math.random() - 0.5) * 0.04, 0.035, false);
-          if (state.mirror) applyDragAt(1 - x, y, (Math.random() - 0.5) * 0.04, 0.035, true);
+        if (state.physicsMode === 'mochi' || state.physicsMode === 'rubber') {
+          const radius = state.physicsMode === 'rubber' ? 0.22 : 0.21;
+          buildGrabWeights(x, y, radius, state.mirror);
+          state.grabActive = true;
+          state.grabPullX = 0;
+          state.grabPullY = 0;
+        } else if (state.physicsMode === 'jelly') {
+          // Immediate juicy poke ripple
+          const dir = (x < 0.5 ? -1 : 1);
+          applyJellyImpulse(x, y, dir * 1.4, 0.9, 0.28);
+          if (state.mirror) applyJellyImpulse(1 - x, y, -dir * 1.4, 0.9, 0.28);
           playJellySound();
         }
       });
@@ -1955,25 +2080,61 @@
         state.px = x;
         state.py = y;
 
-        if (state.physicsMode !== 'pump') {
-          applyDragAt(x, y, moveX, moveY, false);
-          if (state.mirror) {
-            applyDragAt(1 - x, y, -moveX, moveY, true);
-          }
-          if (state.physicsMode === 'jelly' && Math.hypot(moveX, moveY) > 0.015) {
-            playJellySound();
+        if (state.grabActive) {
+          const maxPull = state.physicsMode === 'rubber' ? 0.36 : 0.26;
+          const stretchFactor = state.physicsMode === 'rubber' ? 1.25 : 1.05;
+          state.grabPullX = softClampPull((x - state.startPx) * stretchFactor, maxPull);
+          state.grabPullY = softClampPull((y - state.startPy) * stretchFactor, maxPull);
+        } else if (state.physicsMode === 'jelly') {
+          // Responsive jelly swipe waves
+          const speed = Math.hypot(moveX, moveY);
+          if (speed > 0.001) {
+            applyJellyImpulse(x, y, moveX * 52, moveY * 52, 0.29);
+            if (state.mirror) {
+              applyJellyImpulse(1 - x, y, -moveX * 52, moveY * 52, 0.29);
+            }
+            if (speed > 0.014) playJellySound();
           }
         }
       });
 
-      function endPointer(e) {
+      function endPointer() {
         if (!state.isPointerDown) return;
-        const pullDist = Math.hypot(state.px - state.startPx, state.py - state.startPy);
+        const pullMag = Math.hypot(state.grabPullX, state.grabPullY);
         state.isPointerDown = false;
         state.pointerId = null;
 
-        if (state.physicsMode !== 'pump' && !state.sculpt && pullDist > 0.02) {
-          playReleaseSound(pullDist * 5);
+        if (state.grabActive) {
+          if (state.sculpt && pullMag > 0.008) {
+            // Commit current stretch into held sculpt offsets
+            for (let k = 0; k < VERT_COUNT; k++) {
+              const gw = grabW[k];
+              const mw = mirrorW[k];
+              if (gw > 0.001 || mw > 0.001) {
+                hx[k] = Math.max(-0.34, Math.min(0.34, hx[k] + state.grabPullX * gw - state.grabPullX * mw));
+                hy[k] = Math.max(-0.34, Math.min(0.34, hy[k] + state.grabPullY * gw + state.grabPullY * mw));
+              }
+            }
+            state.hasHeldOffset = true;
+            updateBurstButtons();
+          } else if (pullMag > 0.015) {
+            // Elastic release snap-back boost for lively wobble!
+            const snapBoost = state.physicsMode === 'rubber' ? 9.5 : 4.2;
+            for (let k = 0; k < VERT_COUNT; k++) {
+              const gw = grabW[k];
+              const mw = mirrorW[k];
+              if (gw > 0.001 || mw > 0.001) {
+                vx[k] -= (state.grabPullX * gw - state.grabPullX * mw) * snapBoost;
+                vy[k] -= (state.grabPullY * gw + state.grabPullY * mw) * snapBoost;
+              }
+            }
+            state.wobbleBoost = state.physicsMode === 'rubber' ? 1.9 : 1.0;
+            playReleaseSound(pullMag * 6.5);
+          }
+
+          state.grabActive = false;
+          state.grabPullX = 0;
+          state.grabPullY = 0;
         }
       }
 
@@ -2081,7 +2242,7 @@
           btnRecord.textContent = '🎥 Quay Video';
           recBadge.classList.remove('active');
 
-          const ext = (mimeType.includes('mp4')) ? 'mp4' : 'webm';
+          const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
           const blob = new Blob(recordedChunks, { type: mimeType || 'video/webm' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
@@ -2158,7 +2319,7 @@
       btnDeflate.addEventListener('click', deflatePumped);
       document.getElementById('btnReset').addEventListener('click', () => {
         resetMesh(false);
-        playReleaseSound(0.6);
+        playReleaseSound(0.75);
       });
 
       document.getElementById('btnQuickPinch').addEventListener('click', triggerQuickPinch);
