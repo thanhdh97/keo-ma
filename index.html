@@ -149,4 +149,2049 @@
       left: 12px;
       z-index: 4;
       background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba
+      border: 1px solid rgba(244, 216, 223, 0.9);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .rec-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(235, 58, 86, 0.92);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      animation: pulseRec 1.1s ease-in-out infinite;
+    }
+
+    .rec-badge.active {
+      display: inline-flex;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .drop-hint {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(255, 240, 245, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent-dark);
+      pointer-events: none;
+      border: 3px dashed var(--accent);
+      border-radius: 16px;
+    }
+
+    .stage-wrap.drag-over .drop-hint {
+      display: flex;
+    }
+
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stage-footer {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-footer .btn {
+      flex: 1 1 130px;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cursor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sample-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: #f3adc0;
+      background: #fff8fa;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #b82c58;
+      box-shadow: 0 4px 12px rgba(255, 127, 163, 0.22);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #ff85a7, #ff6c96);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 108, 150, 0.3);
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #ff779d, #f55987);
+    }
+
+    .btn.burst {
+      background: linear-gradient(135deg, #ffb457, #ff8f52);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(255, 150, 82, 0.28);
+    }
+
+    .btn.burst:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn.recording {
+      background: #eb3a56;
+      border-color: #eb3a56;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+    }
+
+    .upload-box {
+      display: flex;
+      gap: 8px;
+    }
+
+    .upload-box .btn {
+      flex: 1;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: #fff9fb;
+      border: 1.5px solid #f6dfe5;
+      gap: 10px;
+    }
+
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .toggle-label {
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .toggle-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #e5cfd5;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .hint-box {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      background: #fff8f2;
+      border: 1px solid #f6e1cf;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(74, 52, 46, 0.92);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .privacy-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍡 Kéo Má Mochi</h1>
+    <p class="subtitle">Chạm, kéo, bơm má đàn hồi 60fps — tải ảnh lên, kéo thả hoặc dán (Ctrl+V / Cmd+V)</p>
+  </header>
+
+  <main class="app-layout">
+    <!-- Left: Interactive Canvas Stage -->
+    <section class="panel stage-panel">
+      <div class="stage-wrap custom-cursor" id="stageWrap">
+        <canvas id="glCanvas" width="720" height="720"></canvas>
+        <canvas id="overlayCanvas" width="720" height="720"></canvas>
+        <div class="stage-badge" id="modeBadge">🍡 Mochi Êm</div>
+        <div class="rec-badge" id="recBadge"><span class="rec-dot"></span><span id="recTime">00:00</span></div>
+        <div class="drop-hint">Thả ảnh vào đây để kéo má! 🍡</div>
+      </div>
+
+      <div class="quick-bar">
+        <button class="btn btn-sm" id="btnQuickPinch">🤏 Véo 2 Má</button>
+        <button class="btn btn-sm" id="btnQuickBao">🐹 Má Bánh Bao</button>
+        <button class="btn btn-sm" id="btnQuickJelly">🫨 Rung Thạch</button>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn primary" id="btnSavePng">📸 Lưu ảnh PNG</button>
+        <button class="btn" id="btnRecord">🎥 Quay Video</button>
+        <button class="btn" id="btnReset">🔄 Làm phẳng</button>
+      </div>
+    </section>
+
+    <!-- Right: Controls -->
+    <aside class="panel controls-panel">
+      <!-- Photos -->
+      <div>
+        <div class="section-title">
+          <span>Ảnh &amp; Ảnh mẫu</span>
+          <button class="btn btn-sm" id="btnSound" title="Bật/tắt âm thanh">🔊 Âm thanh</button>
+        </div>
+        <div class="sample-row">
+          <button class="btn btn-sm active" data-sample="mochi">🍡 Mochi</button>
+          <button class="btn btn-sm" data-sample="cat">🐱 Mèo Cam</button>
+          <button class="btn btn-sm" data-sample="shiba">🐶 Shiba</button>
+        </div>
+        <div class="upload-box">
+          <button class="btn primary" id="btnUpload">📁 Chọn ảnh của bạn</button>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <!-- Physics Modes -->
+      <div>
+        <div class="section-title">Chế độ vật lý</div>
+        <div class="mode-grid" id="physicsModes">
+          <button class="btn active" data-mode="mochi">🍡 Mochi Êm</button>
+          <button class="btn" data-mode="rubber">🪀 Bắn Thun</button>
+          <button class="btn" data-mode="pump">🐹 Bơm Má</button>
+          <button class="btn" data-mode="jelly">🍮 Lắc Thạch</button>
+        </div>
+      </div>
+
+      <!-- Cursor Effects -->
+      <div>
+        <div class="section-title">Con trỏ thao tác</div>
+        <div class="cursor-grid" id="cursorModes">
+          <button class="btn btn-sm active" data-cursor="fingers">🤏 2 Ngón</button>
+          <button class="btn btn-sm" data-cursor="paw">🐾 Chân Mèo</button>
+          <button class="btn btn-sm" data-cursor="crab">🦀 Càng Cua</button>
+          <button class="btn btn-sm" data-cursor="chopsticks">🥢 Đũa Gắp</button>
+          <button class="btn btn-sm" data-cursor="none">🚫 Tắt</button>
+        </div>
+      </div>
+
+      <!-- Toggles & Release -->
+      <div>
+        <div class="section-title">Tùy chỉnh kéo</div>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span class="toggle-info">
+              <span class="toggle-label">🪞 Đối xứng 2 má</span>
+              <span class="toggle-sub">Kéo một bên tự động kéo cả hai bên</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="chkMirror">
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <span class="toggle-info">
+              <span class="toggle-label">🗿 Giữ nếp (Nặn mặt)</span>
+              <span class="toggle-sub">Giữ nguyên độ kéo rồi thả lò xo một lượt</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="chkSculpt">
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="action-row" style="margin-top: 8px;">
+          <button class="btn burst" id="btnReleaseSpring" disabled>💥 Thả Lò Xo!</button>
+          <button class="btn burst" id="btnDeflate" disabled>💨 Xì Hơi!</button>
+        </div>
+      </div>
+
+      <div class="hint-box" id="modeHint">
+        💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo nhẹ để cảm nhận độ mềm mịn đàn hồi.
+      </div>
+    </aside>
+  </main>
+
+  <p class="privacy-note">🔒 Ảnh được xử lý 100% trực tiếp trên trình duyệt của bạn, không tải lên bất kỳ máy chủ nào.</p>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. STATE & CONSTANTS
+      // ============================================================
+      const CANVAS_SIZE = 720;
+      const GRID = 64;
+      const VERTS_PER_ROW = GRID + 1;
+      const VERT_COUNT = VERTS_PER_ROW * VERTS_PER_ROW;
+
+      const state = {
+        physicsMode: 'mochi',     // 'mochi' | 'rubber' | 'pump' | 'jelly'
+        cursorMode: 'fingers',    // 'fingers' | 'paw' | 'crab' | 'chopsticks' | 'none'
+        mirror: false,
+        sculpt: false,
+        sound: true,
+        isPointerDown: false,
+        isHovering: false,
+        pointerId: null,
+        pointerType: 'mouse',
+        px: 0.5,
+        py: 0.5,
+        startPx: 0.5,
+        startPy: 0.5,
+        lastPx: 0.5,
+        lastPy: 0.5,
+        cursorX: 0.5,
+        cursorY: 0.5,
+        cursorVx: 0,
+        cursorVy: 0,
+        cursorVisible: 0,
+        pinchAnim: 0,
+        pinchVel: 0,
+        lastTapTime: 0,
+        lastPumpSound: 0,
+        lastSwipeSound: 0,
+        hasHeldOffset: false,
+        hasPumped: false,
+        recording: false
+      };
+
+      const MODE_INFO = {
+        mochi: {
+          badge: '🍡 Mochi Êm',
+          hint: '💡 <strong>Mochi Êm:</strong> Nhấn giữ và kéo nhẹ để cảm nhận độ mềm mịn đàn hồi.'
+        },
+        rubber: {
+          badge: '🪀 Bắn Thun',
+          hint: '💡 <strong>Bắn Thun:</strong> Kéo thật căng sẽ thấy rung nhẹ, thả tay để má bật nảy tưng tưng!'
+        },
+        pump: {
+          badge: '🐹 Bơm Má',
+          hint: '💡 <strong>Bơm Má:</strong> Nhấn giữ để bơm phồng má. Nhấp đúp hoặc bấm <strong>💨 Xì Hơi!</strong> để xì cực vui.'
+        },
+        jelly: {
+          badge: '🍮 Lắc Thạch',
+          hint: '💡 <strong>Lắc Thạch:</strong> Chọc nhanh hoặc vuốt qua lại để tạo sóng thạch rung rinh khắp khuôn mặt.'
+        }
+      };
+
+      // DOM elements
+      const stageWrap = document.getElementById('stageWrap');
+      const glCanvas = document.getElementById('glCanvas');
+      const overlayCanvas = document.getElementById('overlayCanvas');
+      const overlayCtx = overlayCanvas.getContext('2d');
+      const modeBadge = document.getElementById('modeBadge');
+      const modeHint = document.getElementById('modeHint');
+      const recBadge = document.getElementById('recBadge');
+      const recTimeEl = document.getElementById('recTime');
+      const btnReleaseSpring = document.getElementById('btnReleaseSpring');
+      const btnDeflate = document.getElementById('btnDeflate');
+      const btnRecord = document.getElementById('btnRecord');
+      const btnSound = document.getElementById('btnSound');
+      const chkMirror = document.getElementById('chkMirror');
+      const chkSculpt = document.getElementById('chkSculpt');
+      const fileInput = document.getElementById('fileInput');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // ============================================================
+      // 2. WEB AUDIO API SYNTHESIZER
+      // ============================================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.sound) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playGrabSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (state.cursorMode === 'crab') {
+          // Crisp playful crab pincer clack
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.055);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+          return;
+        }
+
+        if (state.cursorMode === 'chopsticks') {
+          // Light wooden chopstick clink
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1180, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+          return;
+        }
+
+        if (state.cursorMode === 'paw') {
+          // Cute soft cat paw boop
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+          osc.frequency.exponentialRampToValueAtTime(500, now + 0.13);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+          return;
+        }
+
+        // Default soft mochi pinch pop
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      function playReleaseSound(strength = 1) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const s = Math.min(1.5, Math.max(0.35, strength));
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = state.physicsMode === 'rubber' ? 'triangle' : 'sine';
+
+        const base = state.physicsMode === 'rubber' ? 190 : 240;
+        const peak = base + 240 * s;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(peak, now + 0.07);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.85, now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.25, now + 0.25);
+
+        gain.gain.setValueAtTime(0.13 * Math.min(1, s), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      function playPumpTick(level = 0.5) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (now - state.lastPumpSound < 0.085) return;
+        state.lastPumpSound = now;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const f = 260 + level * 260;
+        osc.frequency.setValueAtTime(f, now);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.28, now + 0.065);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+
+      function playDeflateSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Airy whoosh noise
+        const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(260, now + 0.32);
+        filter.Q.value = 3.5;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+        noise.connect(filter).connect(gain).connect(ctx.destination);
+        noise.start(now);
+
+        // Comical pitch drop whistle
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(135, now + 0.28);
+        og.gain.setValueAtTime(0.1, now);
+        og.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(og).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      }
+
+      function playJellySound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (now - state.lastSwipeSound < 0.14) return;
+        state.lastSwipeSound = now;
+
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(260, now);
+        lfo.frequency.setValueAtTime(22, now);
+        lfoGain.gain.setValueAtTime(55, now);
+
+        lfo.connect(lfoGain).connect(osc.frequency);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        lfo.start(now);
+        osc.stop(now + 0.3);
+        lfo.stop(now + 0.3);
+      }
+
+      function playBigSpringSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [200, 310, 460];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.9, now + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.9, now + 0.22);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + 0.34);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        });
+      }
+
+      // ============================================================
+      // 3. WEBGL 64x64 MESH ENGINE
+      // ============================================================
+      const gl = glCanvas.getContext('webgl', {
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: true
+      });
+
+      if (!gl) {
+        alert('Trình duyệt của bạn chưa hỗ trợ WebGL. Vui lòng thử Chrome, Safari hoặc Edge phiên bản mới hơn.');
+        return;
+      }
+
+      const vsSource = `
+        attribute vec2 a_pos;
+        attribute vec2 a_uv;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_uv;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const fsSource = `
+        precision mediump float;
+        uniform sampler2D u_tex;
+        varying vec2 v_uv;
+        void main() {
+          gl_FragColor = texture2D(u_tex, v_uv);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(program);
+      gl.useProgram(program);
+
+      // Mesh arrays
+      const ox = new Float32Array(VERT_COUNT);
+      const oy = new Float32Array(VERT_COUNT);
+      const dx = new Float32Array(VERT_COUNT);
+      const dy = new Float32Array(VERT_COUNT);
+      const hx = new Float32Array(VERT_COUNT);
+      const hy = new Float32Array(VERT_COUNT);
+      const vx = new Float32Array(VERT_COUNT);
+      const vy = new Float32Array(VERT_COUNT);
+      const edgeMask = new Float32Array(VERT_COUNT);
+      const posBufferData = new Float32Array(VERT_COUNT * 2);
+      const uvBufferData = new Float32Array(VERT_COUNT * 2);
+
+      for (let j = 0; j <= GRID; j++) {
+        for (let i = 0; i <= GRID; i++) {
+          const idx = j * VERTS_PER_ROW + i;
+          const u = i / GRID;
+          const v = j / GRID;
+          ox[idx] = u;
+          oy[idx] = v;
+          uvBufferData[idx * 2] = u;
+          uvBufferData[idx * 2 + 1] = v;
+
+          // Smooth falloff to 0 on borders so edges stay cleanly pinned
+          const ex = Math.min(u, 1 - u);
+          const ey = Math.min(v, 1 - v);
+          const margin = 0.055;
+          const mx = Math.min(1, ex / margin);
+          const my = Math.min(1, ey / margin);
+          edgeMask[idx] = (mx * mx * (3 - 2 * mx)) * (my * my * (3 - 2 * my));
+        }
+      }
+
+      const indexCount = GRID * GRID * 6;
+      const indices = new Uint16Array(indexCount);
+      let ptr = 0;
+      for (let j = 0; j < GRID; j++) {
+        for (let i = 0; i < GRID; i++) {
+          const a = j * VERTS_PER_ROW + i;
+          const b = a + 1;
+          const c = a + VERTS_PER_ROW;
+          const d = c + 1;
+          indices[ptr++] = a;
+          indices[ptr++] = b;
+          indices[ptr++] = c;
+          indices[ptr++] = b;
+          indices[ptr++] = d;
+          indices[ptr++] = c;
+        }
+      }
+
+      const posBuffer = gl.createBuffer();
+      const uvBuffer = gl.createBuffer();
+      const idxBuffer = gl.createBuffer();
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, uvBufferData, gl.STATIC_DRAW);
+      const aUv = gl.getAttribLocation(program, 'a_uv');
+      gl.enableVertexAttribArray(aUv);
+      gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, posBufferData, gl.DYNAMIC_DRAW);
+      const aPos = gl.getAttribLocation(program, 'a_pos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+      function uploadTextureFromCanvas(srcCanvas) {
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcCanvas);
+      }
+
+      function renderWebGL() {
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const x = ox[k] + dx[k];
+          const y = oy[k] + dy[k];
+          posBufferData[k * 2] = x * 2.0 - 1.0;
+          posBufferData[k * 2 + 1] = 1.0 - y * 2.0;
+        }
+        gl.viewport(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+        gl.clearColor(1, 0.97, 0.98, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, posBufferData);
+        gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
+      }
+
+      // ============================================================
+      // 4. BUILT-IN KAWAII SAMPLE AVATARS & IMAGE LOADER
+      // ============================================================
+      const texCanvas = document.createElement('canvas');
+      texCanvas.width = 1024;
+      texCanvas.height = 1024;
+      const texCtx = texCanvas.getContext('2d');
+
+      function drawSampleAvatar(kind) {
+        const ctx = texCtx;
+        const W = texCanvas.width;
+        const H = texCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        if (kind === 'mochi') {
+          // Soft pastel strawberry cream background
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 80, W * 0.5, H * 0.5, W * 0.72);
+          bg.addColorStop(0, '#fff9fb');
+          bg.addColorStop(1, '#ffd9e5');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          // Decorative pastel dots
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          [[140, 170, 26], [870, 190, 22], [160, 820, 20], [850, 790, 28]].forEach(([x, y, r]) => {
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Soft shadow under mochi
+          ctx.fillStyle = 'rgba(210, 130, 155, 0.2)';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, H * 0.82, 310, 42, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cute bunny ears
+          ctx.lineWidth = 18;
+          ctx.strokeStyle = '#5a3d35';
+          ctx.fillStyle = '#fffdf9';
+          [-1, 1].forEach(dir => {
+            ctx.save();
+            ctx.translate(W * 0.5 + dir * 135, H * 0.25);
+            ctx.rotate(dir * 0.22);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 56, 135, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffc7d9';
+            ctx.beginPath();
+            ctx.ellipse(0, 14, 28, 86, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fffdf9';
+            ctx.restore();
+          });
+
+          // Mochi plump body/head
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, H * 0.24);
+          ctx.bezierCurveTo(W * 0.82, H * 0.24, W * 0.86, H * 0.62, W * 0.80, H * 0.74);
+          ctx.bezierCurveTo(W * 0.73, H * 0.84, W * 0.27, H * 0.84, W * 0.20, H * 0.74);
+          ctx.bezierCurveTo(W * 0.14, H * 0.62, W * 0.18, H * 0.24, W * 0.5, H * 0.24);
+          ctx.closePath();
+          const bodyGrad = ctx.createRadialGradient(W * 0.42, H * 0.38, 60, W * 0.5, H * 0.55, 360);
+          bodyGrad.addColorStop(0, '#ffffff');
+          bodyGrad.addColorStop(0.75, '#fff6f0');
+          bodyGrad.addColorStop(1, '#f8e4dc');
+          ctx.fillStyle = bodyGrad;
+          ctx.fill();
+          ctx.stroke();
+
+          // Rosy plump cheeks
+          [-1, 1].forEach(dir => {
+            const cx = W * 0.5 + dir * 188;
+            const cy = H * 0.59;
+            const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 78);
+            cg.addColorStop(0, 'rgba(255, 132, 166, 0.78)');
+            cg.addColorStop(1, 'rgba(255, 132, 166, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, 82, 58, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Glossy eyes
+          [-1, 1].forEach(dir => {
+            const ex = W * 0.5 + dir * 116;
+            const ey = H * 0.51;
+            ctx.fillStyle = '#3d2822';
+            ctx.beginPath();
+            ctx.ellipse(ex, ey, 32, 36, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex - 10, ey - 11, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + 10, ey + 10, 5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Cute :3 mouth
+          ctx.strokeStyle = '#5a3d35';
+          ctx.lineWidth = 13;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(W * 0.5 - 24, H * 0.585, 24, 0.15 * Math.PI, 0.92 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W * 0.5 + 24, H * 0.585, 24, 0.08 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+
+        } else if (kind === 'cat') {
+          // Warm peach cream background
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, W * 0.72);
+          bg.addColorStop(0, '#fffaf0');
+          bg.addColorStop(1, '#ffe0b8');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.lineWidth = 18;
+          ctx.strokeStyle = '#5c3926';
+          ctx.lineJoin = 'round';
+
+          // Cat ears
+          [-1, 1].forEach(dir => {
+            ctx.fillStyle = '#ffa654';
+            ctx.beginPath();
+            ctx.moveTo(W * 0.5 + dir * 95, H * 0.28);
+            ctx.lineTo(W * 0.5 + dir * 245, H * 0.16);
+            ctx.lineTo(W * 0.5 + dir * 265, H * 0.41);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#ffc1c8';
+            ctx.beginPath();
+            ctx.moveTo(W * 0.5 + dir * 135, H * 0.29);
+            ctx.lineTo(W * 0.5 + dir * 222, H * 0.22);
+            ctx.lineTo(W * 0.5 + dir * 234, H * 0.37);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          // Chubby round cat face
+          const faceGrad = ctx.createRadialGradient(W * 0.45, H * 0.42, 70, W * 0.5, H * 0.54, 370);
+          faceGrad.addColorStop(0, '#ffbd75');
+          faceGrad.addColorStop(1, '#f79545');
+          ctx.fillStyle = faceGrad;
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, H * 0.55, 345, 295, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          // Cream lower face / cheeks
+          ctx.fillStyle = '#fff5e6';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, H * 0.65, 225, 145, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tabby forehead stripes
+          ctx.fillStyle = '#d96e26';
+          [[-58, 280, 26, 76], [0, 265, 30, 92], [58, 280, 26, 76]].forEach(([ox2, y, w, h]) => {
+            ctx.beginPath();
+            ctx.roundRect(W * 0.5 + ox2 - w / 2, y, w, h, 14);
+            ctx.fill();
+          });
+
+          // Rosy cheeks
+          [-1, 1].forEach(dir => {
+            const cx = W * 0.5 + dir * 205;
+            const cy = H * 0.61;
+            const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 74);
+            cg.addColorStop(0, 'rgba(255, 118, 134, 0.72)');
+            cg.addColorStop(1, 'rgba(255, 118, 134, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath(); ctx.ellipse(cx, cy, 76, 54, 0, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Eyes
+          [-1, 1].forEach(dir => {
+            const ex = W * 0.5 + dir * 124;
+            const ey = H * 0.51;
+            ctx.fillStyle = '#3d2418';
+            ctx.beginPath(); ctx.ellipse(ex, ey, 31, 35, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(ex - 9, ey - 10, 11, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Pink nose & cat mouth
+          ctx.fillStyle = '#ff7b93';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5 - 24, H * 0.57);
+          ctx.lineTo(W * 0.5 + 24, H * 0.57);
+          ctx.lineTo(W * 0.5, H * 0.60);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#5c3926';
+          ctx.lineWidth = 12;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, H * 0.60);
+          ctx.lineTo(W * 0.5, H * 0.63);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W * 0.5 - 28, H * 0.63, 28, 0, 0.9 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W * 0.5 + 28, H * 0.63, 28, 0.1 * Math.PI, Math.PI);
+          ctx.stroke();
+
+          // Whiskers
+          ctx.lineWidth = 10;
+          [-1, 1].forEach(dir => {
+            [-26, 4, 34].forEach((dy2, i) => {
+              ctx.beginPath();
+              ctx.moveTo(W * 0.5 + dir * 235, H * 0.59 + dy2 * 0.7);
+              ctx.lineTo(W * 0.5 + dir * 340, H * 0.58 + dy2 + (i - 1) * 10);
+              ctx.stroke();
+            });
+          });
+
+        } else {
+          // Shiba Inu on soft mint-sky pastel background
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 90, W * 0.5, H * 0.5, W * 0.72);
+          bg.addColorStop(0, '#f3fffb');
+          bg.addColorStop(1, '#c8f0e4');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.lineWidth = 18;
+          ctx.strokeStyle = '#573a29';
+          ctx.lineJoin = 'round';
+
+          // Shiba ears
+          [-1, 1].forEach(dir => {
+            ctx.fillStyle = '#e89d50';
+            ctx.beginPath();
+            ctx.moveTo(W * 0.5 + dir * 105, H * 0.28);
+            ctx.lineTo(W * 0.5 + dir * 245, H * 0.17);
+            ctx.lineTo(W * 0.5 + dir * 270, H * 0.42);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#ffe9cc';
+            ctx.beginPath();
+            ctx.moveTo(W * 0.5 + dir * 140, H * 0.30);
+            ctx.lineTo(W * 0.5 + dir * 222, H * 0.23);
+            ctx.lineTo(W * 0.5 + dir * 238, H * 0.38);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          // Fluffy wide Shiba head
+          ctx.fillStyle = '#efa658';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, H * 0.24);
+          ctx.bezierCurveTo(W * 0.78, H * 0.24, W * 0.89, H * 0.48, W * 0.85, H * 0.67);
+          ctx.bezierCurveTo(W * 0.81, H * 0.83, W * 0.66, H * 0.85, W * 0.5, H * 0.85);
+          ctx.bezierCurveTo(W * 0.34, H * 0.85, W * 0.19, H * 0.83, W * 0.15, H * 0.67);
+          ctx.bezierCurveTo(W * 0.11, H * 0.48, W * 0.22, H * 0.24, W * 0.5, H * 0.24);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          // Cream Shiba mask (cheeks + snout)
+          ctx.fillStyle = '#fff8ec';
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, H * 0.50);
+          ctx.bezierCurveTo(W * 0.63, H * 0.42, W * 0.83, H * 0.50, W * 0.82, H * 0.67);
+          ctx.bezierCurveTo(W * 0.79, H * 0.81, W * 0.64, H * 0.84, W * 0.5, H * 0.84);
+          ctx.bezierCurveTo(W * 0.36, H * 0.84, W * 0.21, H * 0.81, W * 0.18, H * 0.67);
+          ctx.bezierCurveTo(W * 0.17, H * 0.50, W * 0.37, H * 0.42, W * 0.5, H * 0.50);
+          ctx.closePath();
+          ctx.fill();
+
+          // Cute cream Shiba eyebrows
+          ctx.fillStyle = '#fff8ec';
+          [-1, 1].forEach(dir => {
+            ctx.beginPath();
+            ctx.ellipse(W * 0.5 + dir * 92, H * 0.40, 32, 20, dir * -0.18, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Rosy cheeks
+          [-1, 1].forEach(dir => {
+            const cx = W * 0.5 + dir * 214;
+            const cy = H * 0.63;
+            const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 78);
+            cg.addColorStop(0, 'rgba(255, 130, 146, 0.72)');
+            cg.addColorStop(1, 'rgba(255, 130, 146, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath(); ctx.ellipse(cx, cy, 78, 56, 0, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Eyes
+          [-1, 1].forEach(dir => {
+            const ex = W * 0.5 + dir * 116;
+            const ey = H * 0.50;
+            ctx.fillStyle = '#382218';
+            ctx.beginPath(); ctx.ellipse(ex, ey, 28, 32, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(ex - 8, ey - 10, 10, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Button nose & happy tongue
+          ctx.fillStyle = '#3d261d';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, H * 0.585, 34, 24, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5 - 10, H * 0.577, 10, 6, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ff8da3';
+          ctx.beginPath();
+          ctx.arc(W * 0.5, H * 0.665, 30, 0, Math.PI);
+          ctx.fill();
+          ctx.strokeStyle = '#573a29';
+          ctx.lineWidth = 12;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(W * 0.5 - 30, H * 0.64, 30, 0.05 * Math.PI, 0.9 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W * 0.5 + 30, H * 0.64, 30, 0.1 * Math.PI, 0.95 * Math.PI);
+          ctx.stroke();
+        }
+
+        uploadTextureFromCanvas(texCanvas);
+      }
+
+      function loadUserImage(fileOrBlob) {
+        if (!fileOrBlob || !fileOrBlob.type.startsWith('image/')) {
+          showToast('Vui lòng chọn tệp hình ảnh hợp lệ!');
+          return;
+        }
+        const url = URL.createObjectURL(fileOrBlob);
+        const img = new Image();
+        img.onload = () => {
+          const W = texCanvas.width;
+          const H = texCanvas.height;
+          texCtx.clearRect(0, 0, W, H);
+
+          // Soft blurred backdrop so portrait/landscape photos never crop faces or leave harsh bars
+          const coverScale = Math.max(W / img.width, H / img.height);
+          const cw = img.width * coverScale;
+          const ch = img.height * coverScale;
+          texCtx.save();
+          texCtx.filter = 'blur(28px) brightness(1.06)';
+          texCtx.drawImage(img, (W - cw) / 2, (H - ch) / 2, cw, ch);
+          texCtx.restore();
+
+          // Sharp centered image
+          const containScale = Math.min(W / img.width, H / img.height);
+          const dw = img.width * containScale;
+          const dh = img.height * containScale;
+          texCtx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+          uploadTextureFromCanvas(texCanvas);
+          resetMesh(true);
+          document.querySelectorAll('[data-sample]').forEach(b => b.classList.remove('active'));
+          URL.revokeObjectURL(url);
+          showToast('Đã tải ảnh lên! Kéo má thôi nào 🍡');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Không thể đọc ảnh này, hãy thử ảnh khác nhé!');
+        };
+        img.src = url;
+      }
+
+      // ============================================================
+      // 5. SPRING & SOFT-BODY PHYSICS SIMULATION
+      // ============================================================
+      function updateBurstButtons() {
+        btnReleaseSpring.disabled = !state.hasHeldOffset;
+        btnDeflate.disabled = !state.hasPumped;
+      }
+
+      function resetMesh(instant = false) {
+        if (instant) {
+          dx.fill(0); dy.fill(0);
+          hx.fill(0); hy.fill(0);
+          vx.fill(0); vy.fill(0);
+        } else {
+          hx.fill(0); hy.fill(0);
+        }
+        state.hasHeldOffset = false;
+        state.hasPumped = false;
+        updateBurstButtons();
+      }
+
+      function applyDragAt(cx, cy, moveX, moveY, isMirrorCopy) {
+        const mode = state.physicsMode;
+        const radius = mode === 'rubber' ? 0.24 : (mode === 'jelly' ? 0.26 : 0.21);
+        const r2 = radius * radius;
+        const mult = mode === 'rubber' ? 1.32 : 1.05;
+
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const ex = ox[k] + dx[k] - cx;
+          const ey = oy[k] + dy[k] - cy;
+          const dist2 = ex * ex + ey * ey;
+          if (dist2 > r2 * 2.2) continue;
+
+          const falloff = Math.exp(-dist2 / (r2 * 0.55)) * edgeMask[k];
+          if (falloff < 0.002) continue;
+
+          if (mode === 'jelly') {
+            vx[k] += moveX * falloff * 38;
+            vy[k] += moveY * falloff * 38;
+            dx[k] += moveX * falloff * 0.35;
+            dy[k] += moveY * falloff * 0.35;
+          } else {
+            const addX = moveX * falloff * mult;
+            const addY = moveY * falloff * mult;
+            dx[k] += addX;
+            dy[k] += addY;
+            vx[k] += moveX * falloff * 14;
+            vy[k] += moveY * falloff * 14;
+
+            if (state.sculpt) {
+              hx[k] = Math.max(-0.32, Math.min(0.32, hx[k] + addX * 0.92));
+              hy[k] = Math.max(-0.32, Math.min(0.32, hy[k] + addY * 0.92));
+              if (!isMirrorCopy) {
+                state.hasHeldOffset = true;
+              }
+            }
+          }
+        }
+        if (state.sculpt) updateBurstButtons();
+      }
+
+      function applyPumpAt(cx, cy, dt) {
+        const radius = 0.23;
+        const r2 = radius * radius;
+        const strength = 0.34 * dt;
+
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const rx = ox[k] - cx;
+          const ry = oy[k] - cy;
+          const dist2 = rx * rx + ry * ry;
+          if (dist2 > r2 * 2.2 || dist2 < 1e-6) continue;
+
+          const dist = Math.sqrt(dist2);
+          const falloff = Math.exp(-dist2 / (r2 * 0.52)) * edgeMask[k];
+          const nx = rx / dist;
+          const ny = ry / dist;
+          // Radial swell strongest around mid-ring so the center puffs smoothly
+          const ring = Math.sin(Math.min(1, dist / radius) * Math.PI);
+          const push = strength * falloff * (0.45 + 0.85 * ring);
+
+          hx[k] = Math.max(-0.26, Math.min(0.26, hx[k] + nx * push));
+          hy[k] = Math.max(-0.26, Math.min(0.26, hy[k] + ny * push));
+          vx[k] += nx * push * 16;
+          vy[k] += ny * push * 16;
+        }
+        state.hasPumped = true;
+        state.hasHeldOffset = true;
+        updateBurstButtons();
+      }
+
+      function deflatePumped() {
+        if (!state.hasPumped && !state.hasHeldOffset) return;
+        for (let k = 0; k < VERT_COUNT; k++) {
+          vx[k] -= hx[k] * 18;
+          vy[k] -= hy[k] * 18;
+          hx[k] = 0;
+          hy[k] = 0;
+        }
+        state.hasPumped = false;
+        state.hasHeldOffset = false;
+        updateBurstButtons();
+        playDeflateSound();
+      }
+
+      function releaseAllSprings() {
+        if (!state.hasHeldOffset) return;
+        for (let k = 0; k < VERT_COUNT; k++) {
+          vx[k] -= hx[k] * 24;
+          vy[k] -= hy[k] * 24;
+          hx[k] = 0;
+          hy[k] = 0;
+        }
+        state.hasHeldOffset = false;
+        state.hasPumped = false;
+        updateBurstButtons();
+        playBigSpringSound();
+      }
+
+      function stepPhysics(dt, timeSec) {
+        const mode = state.physicsMode;
+        const stiffness = mode === 'rubber' ? 245 : (mode === 'jelly' ? 110 : 145);
+        const neighborK = mode === 'jelly' ? 135 : (mode === 'rubber' ? 68 : 95);
+        const dampingBase = mode === 'jelly' ? 0.945 : (mode === 'rubber' ? 0.912 : 0.845);
+        const damp = Math.pow(dampingBase, dt * 60);
+
+        // Continuous pump while holding in pump mode
+        if (state.isPointerDown && mode === 'pump') {
+          applyPumpAt(state.px, state.py, dt);
+          if (state.mirror) applyPumpAt(1 - state.px, state.py, dt);
+          playPumpTick(0.6);
+        }
+
+        // Rubber tension micro-vibration when stretched far
+        if (state.isPointerDown && mode === 'rubber') {
+          const pullDist = Math.hypot(state.px - state.startPx, state.py - state.startPy);
+          if (pullDist > 0.08) {
+            const vib = Math.min(0.0045, (pullDist - 0.08) * 0.018);
+            const jitterX = Math.sin(timeSec * 92) * vib;
+            const jitterY = Math.cos(timeSec * 84) * vib;
+            applyDragAt(state.px, state.py, jitterX, jitterY, false);
+            if (state.mirror) applyDragAt(1 - state.px, state.py, -jitterX, jitterY, true);
+          }
+        }
+
+        // Integrate vertices (skip outermost border ring)
+        for (let j = 1; j < GRID; j++) {
+          const row = j * VERTS_PER_ROW;
+          for (let i = 1; i < GRID; i++) {
+            const k = row + i;
+            const avgDx = (dx[k - 1] + dx[k + 1] + dx[k - VERTS_PER_ROW] + dx[k + VERTS_PER_ROW]) * 0.25;
+            const avgDy = (dy[k - 1] + dy[k + 1] + dy[k - VERTS_PER_ROW] + dy[k + VERTS_PER_ROW]) * 0.25;
+
+            const ax = (hx[k] - dx[k]) * stiffness + (avgDx - dx[k]) * neighborK;
+            const ay = (hy[k] - dy[k]) * stiffness + (avgDy - dy[k]) * neighborK;
+
+            vx[k] = (vx[k] + ax * dt) * damp;
+            vy[k] = (vy[k] + ay * dt) * damp;
+          }
+        }
+
+        for (let j = 1; j < GRID; j++) {
+          const row = j * VERTS_PER_ROW;
+          for (let i = 1; i < GRID; i++) {
+            const k = row + i;
+            dx[k] = Math.max(-0.42, Math.min(0.42, dx[k] + vx[k] * dt));
+            dy[k] = Math.max(-0.42, Math.min(0.42, dy[k] + vy[k] * dt));
+          }
+        }
+      }
+
+      // ============================================================
+      // 6. QUICK FUN ACTIONS
+      // ============================================================
+      function triggerQuickPinch() {
+        playGrabSound();
+        for (let step = 0; step < 5; step++) {
+          setTimeout(() => {
+            applyDragAt(0.28, 0.60, -0.024, 0.006, false);
+            applyDragAt(0.72, 0.60, 0.024, 0.006, true);
+          }, step * 28);
+        }
+        setTimeout(() => playReleaseSound(1.0), 210);
+      }
+
+      function triggerQuickBao() {
+        for (let step = 0; step < 8; step++) {
+          setTimeout(() => {
+            applyPumpAt(0.30, 0.61, 0.075);
+            applyPumpAt(0.70, 0.61, 0.075);
+            playPumpTick(step / 8);
+          }, step * 35);
+        }
+      }
+
+      function triggerQuickJelly() {
+        playJellySound();
+        for (let k = 0; k < VERT_COUNT; k++) {
+          const wave = Math.sin(oy[k] * Math.PI * 3.0) * edgeMask[k];
+          const waveY = Math.cos(ox[k] * Math.PI * 2.5) * edgeMask[k];
+          vx[k] += wave * 1.45;
+          vy[k] += waveY * 0.75;
+        }
+      }
+
+      // ============================================================
+      // 7. ANIMATED FUN CURSORS (CANVAS 2D OVERLAY)
+      // ============================================================
+      function updateCursorSpring(dt) {
+        const targetPinch = state.isPointerDown ? 1 : 0;
+        const pForce = (targetPinch - state.pinchAnim) * 260;
+        state.pinchVel = (state.pinchVel + pForce * dt) * Math.pow(0.72, dt * 60);
+        state.pinchAnim += state.pinchVel * dt;
+
+        // Smooth follow for lively tilt
+        const prevX = state.cursorX;
+        const prevY = state.cursorY;
+        const follow = 1 - Math.exp(-34 * dt);
+        state.cursorX += (state.px - state.cursorX) * follow;
+        state.cursorY += (state.py - state.cursorY) * follow;
+        state.cursorVx = (state.cursorX - prevX) / Math.max(dt, 0.008);
+        state.cursorVy = (state.cursorY - prevY) / Math.max(dt, 0.008);
+
+        const shouldShow = state.cursorMode !== 'none' && (
+          state.isPointerDown || (state.isHovering && state.pointerType !== 'touch')
+        );
+        const visTarget = shouldShow ? 1 : 0;
+        state.cursorVisible += (visTarget - state.cursorVisible) * (1 - Math.exp(-20 * dt));
+      }
+
+      // 1) Default: 2 Chibi Pinching Fingers matching reference image
+      function drawFingersCursor(ctx, pinch) {
+        const openAngle = (1 - Math.max(0, Math.min(1.15, pinch))) * 0.24;
+        const squashX = 1 + Math.max(0, pinch) * 0.05;
+        const squashY = 1 - Math.max(0, pinch) * 0.06;
+
+        ctx.scale(squashX, squashY);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#5c3d2e';
+        ctx.lineWidth = 8;
+
+        // Top chubby finger (pointing right to hotspot 0,0)
+        ctx.save();
+        ctx.translate(-56, -2);
+        ctx.rotate(-openAngle);
+        ctx.fillStyle = '#ffe1c2';
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(42, -24);
+        ctx.quadraticCurveTo(64, -27, 62, -9);
+        ctx.quadraticCurveTo(60, 4, 42, 3);
+        ctx.lineTo(0, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Bottom chubby finger
+        ctx.save();
+        ctx.translate(-56, 2);
+        ctx.rotate(openAngle);
+        ctx.fillStyle = '#ffe1c2';
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(42, -3);
+        ctx.quadraticCurveTo(60, -4, 62, 10);
+        ctx.quadraticCurveTo(64, 28, 42, 24);
+        ctx.lineTo(0, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Round chubby hand circle overlapping the base of both fingers
+        ctx.fillStyle = '#ffe5ca';
+        ctx.beginPath();
+        ctx.arc(-66, 0, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Soft glossy highlight inside hand circle
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(-74, -12, 12, 8, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2) Cute Cat Paw
+      function drawPawCursor(ctx, pinch) {
+        const p = Math.max(0, Math.min(1.2, pinch));
+        const scale = 1 - p * 0.08;
+        ctx.scale(scale, 1 + p * 0.06);
+        ctx.strokeStyle = '#5c3d2e';
+        ctx.lineWidth = 7;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        // Little cute claws peek out when pressing
+        if (p > 0.25) {
+          ctx.fillStyle = '#fffdf8';
+          const clawLen = (p - 0.25) * 14;
+          [-20, 0, 20].forEach((ox2, idx) => {
+            const oy2 = idx === 1 ? -32 : -25;
+            ctx.beginPath();
+            ctx.moveTo(ox2 - 5, oy2);
+            ctx.lineTo(ox2, oy2 - clawLen - 4);
+            ctx.lineTo(ox2 + 5, oy2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+
+        // Chubby paw silhouette
+        ctx.fillStyle = '#fff7ee';
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 34, 30, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Toe bumps
+        [[-22, -12, 13], [0, -19, 14], [22, -12, 13]].forEach(([x, y, r]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Clean inner fill over seams
+        ctx.fillStyle = '#fff7ee';
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 30, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pink main pad
+        ctx.fillStyle = '#ff9eb8';
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 17, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pink toe beans
+        [[-18, -8, 7.5], [0, -14, 8], [18, -8, 7.5]].forEach(([x, y, r]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 3) Playful Crab Pincer
+      function drawCrabCursor(ctx, pinch) {
+        const open = (1 - Math.max(0, Math.min(1.15, pinch))) * 0.42;
+        ctx.strokeStyle = '#5c3d2e';
+        ctx.lineWidth = 7;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        // Small wrist joint
+        ctx.fillStyle = '#ff725e';
+        ctx.beginPath();
+        ctx.roundRect(-64, -12, 24, 24, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Upper curved claw
+        ctx.save();
+        ctx.translate(-44, -2);
+        ctx.rotate(-open);
+        ctx.fillStyle = '#ff6b57';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(6, -34, 36, -38, 48, -6);
+        ctx.quadraticCurveTo(28, -12, 18, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.32)';
+        ctx.beginPath();
+        ctx.ellipse(22, -19, 10, 4.5, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Lower curved claw
+        ctx.save();
+        ctx.translate(-44, 2);
+        ctx.rotate(open);
+        ctx.fillStyle = '#ff6b57';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(6, 34, 36, 38, 48, 6);
+        ctx.quadraticCurveTo(28, 12, 18, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4) Cute Chopsticks
+      function drawChopsticksCursor(ctx, pinch) {
+        const open = (1 - Math.max(0, Math.min(1.1, pinch))) * 0.24;
+        ctx.strokeStyle = '#5c3d2e';
+        ctx.lineWidth = 5.5;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        // Top stick
+        ctx.save();
+        ctx.translate(92, -32);
+        ctx.rotate(open);
+        ctx.fillStyle = '#e7b178';
+        ctx.beginPath();
+        ctx.moveTo(0, -8);
+        ctx.lineTo(-96, 26);
+        ctx.lineTo(-94, 33);
+        ctx.lineTo(4, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Cute pastel pink grip band
+        ctx.fillStyle = '#ff98b6';
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.lineTo(0, -8);
+        ctx.lineTo(4, 6);
+        ctx.lineTo(-18, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Bottom stick
+        ctx.save();
+        ctx.translate(92, -16);
+        ctx.rotate(-open * 0.55);
+        ctx.fillStyle = '#dba065';
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(-96, 16);
+        ctx.lineTo(-94, 23);
+        ctx.lineTo(4, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ff98b6';
+        ctx.beginPath();
+        ctx.moveTo(-22, -1);
+        ctx.lineTo(0, -6);
+        ctx.lineTo(4, 8);
+        ctx.lineTo(-18, 11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderCursorAt(ctx, xNorm, yNorm, mirrored) {
+        const x = xNorm * CANVAS_SIZE;
+        const y = yNorm * CANVAS_SIZE;
+        const tilt = Math.max(-0.22, Math.min(0.22, (mirrored ? -state.cursorVx : state.cursorVx) * 0.08));
+
+        ctx.save();
+        ctx.globalAlpha = state.cursorVisible;
+        ctx.translate(x, y);
+        if (mirrored) ctx.scale(-1, 1);
+        ctx.rotate(tilt);
+
+        // Subtle soft shadow
+        ctx.shadowColor = 'rgba(92, 61, 46, 0.22)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+
+        if (state.cursorMode === 'fingers') {
+          drawFingersCursor(ctx, state.pinchAnim);
+        } else if (state.cursorMode === 'paw') {
+          drawPawCursor(ctx, state.pinchAnim);
+        } else if (state.cursorMode === 'crab') {
+          drawCrabCursor(ctx, state.pinchAnim);
+        } else if (state.cursorMode === 'chopsticks') {
+          drawChopsticksCursor(ctx, state.pinchAnim);
+        }
+        ctx.restore();
+      }
+
+      function renderOverlay() {
+        overlayCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+        if (state.cursorVisible < 0.02 || state.cursorMode === 'none') return;
+
+        renderCursorAt(overlayCtx, state.cursorX, state.cursorY, false);
+        if (state.mirror) {
+          renderCursorAt(overlayCtx, 1 - state.cursorX, state.cursorY, true);
+        }
+      }
+
+      // ============================================================
+      // 8. POINTER & DRAG/PASTE INPUT HANDLING
+      // ============================================================
+      function getNormCoords(e) {
+        const rect = stageWrap.getBoundingClientRect();
+        return {
+          x: Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width)),
+          y: Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height))
+        };
+      }
+
+      stageWrap.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        stageWrap.setPointerCapture(e.pointerId);
+
+        const { x, y } = getNormCoords(e);
+        const now = performance.now();
+
+        // Double tap/click to deflate in pump mode
+        if (state.physicsMode === 'pump' && now - state.lastTapTime < 300) {
+          deflatePumped();
+          state.lastTapTime = 0;
+          return;
+        }
+        state.lastTapTime = now;
+
+        state.isPointerDown = true;
+        state.pointerId = e.pointerId;
+        state.pointerType = e.pointerType;
+        state.px = state.startPx = state.lastPx = x;
+        state.py = state.startPy = state.lastPy = y;
+        if (e.pointerType === 'touch') {
+          state.cursorX = x;
+          state.cursorY = y;
+        }
+
+        playGrabSound();
+
+        // Immediate poke wave in jelly mode
+        if (state.physicsMode === 'jelly') {
+          applyDragAt(x, y, (Math.random() - 0.5) * 0.04, 0.035, false);
+          if (state.mirror) applyDragAt(1 - x, y, (Math.random() - 0.5) * 0.04, 0.035, true);
+          playJellySound();
+        }
+      });
+
+      stageWrap.addEventListener('pointermove', (e) => {
+        const { x, y } = getNormCoords(e);
+        state.pointerType = e.pointerType;
+        state.isHovering = true;
+
+        if (!state.isPointerDown) {
+          state.px = x;
+          state.py = y;
+          return;
+        }
+
+        const moveX = x - state.lastPx;
+        const moveY = y - state.lastPy;
+        state.lastPx = x;
+        state.lastPy = y;
+        state.px = x;
+        state.py = y;
+
+        if (state.physicsMode !== 'pump') {
+          applyDragAt(x, y, moveX, moveY, false);
+          if (state.mirror) {
+            applyDragAt(1 - x, y, -moveX, moveY, true);
+          }
+          if (state.physicsMode === 'jelly' && Math.hypot(moveX, moveY) > 0.015) {
+            playJellySound();
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!state.isPointerDown) return;
+        const pullDist = Math.hypot(state.px - state.startPx, state.py - state.startPy);
+        state.isPointerDown = false;
+        state.pointerId = null;
+
+        if (state.physicsMode !== 'pump' && !state.sculpt && pullDist > 0.02) {
+          playReleaseSound(pullDist * 5);
+        }
+      }
+
+      stageWrap.addEventListener('pointerup', endPointer);
+      stageWrap.addEventListener('pointercancel', endPointer);
+      stageWrap.addEventListener('pointerenter', (e) => {
+        state.isHovering = true;
+        state.pointerType = e.pointerType;
+      });
+      stageWrap.addEventListener('pointerleave', () => {
+        state.isHovering = false;
+      });
+
+      // Drag & Drop photo upload
+      ['dragenter', 'dragover'].forEach(ev => {
+        stageWrap.addEventListener(ev, (e) => {
+          e.preventDefault();
+          stageWrap.classList.add('drag-over');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        stageWrap.addEventListener(ev, (e) => {
+          e.preventDefault();
+          stageWrap.classList.remove('drag-over');
+        });
+      });
+      stageWrap.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadUserImage(file);
+      });
+
+      // Paste image via Ctrl+V / Cmd+V
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            loadUserImage(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      // ============================================================
+      // 9. EXPORT: CLEAN PNG & 60FPS WEBM VIDEO WITH CURSORS
+      // ============================================================
+      document.getElementById('btnSavePng').addEventListener('click', () => {
+        renderWebGL();
+        const link = document.createElement('a');
+        link.download = `keo-ma-mochi-${Date.now()}.png`;
+        link.href = glCanvas.toDataURL('image/png');
+        link.click();
+        showToast('Đã lưu ảnh PNG sắc nét! 📸');
+      });
+
+      const recCanvas = document.createElement('canvas');
+      recCanvas.width = CANVAS_SIZE;
+      recCanvas.height = CANVAS_SIZE;
+      const recCtx = recCanvas.getContext('2d');
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recStartTime = 0;
+
+      function updateRecTimer() {
+        if (!state.recording) return;
+        const sec = Math.floor((performance.now() - recStartTime) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        recTimeEl.textContent = `${mm}:${ss}`;
+      }
+
+      btnRecord.addEventListener('click', () => {
+        if (state.recording && mediaRecorder) {
+          mediaRecorder.stop();
+          return;
+        }
+        if (typeof MediaRecorder === 'undefined' || !recCanvas.captureStream) {
+          showToast('Trình duyệt này chưa hỗ trợ quay video WebM!');
+          return;
+        }
+
+        const stream = recCanvas.captureStream(60);
+        const mimeOptions = [
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm',
+          'video/mp4'
+        ];
+        const mimeType = mimeOptions.find(m => MediaRecorder.isTypeSupported(m)) || '';
+
+        try {
+          mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 5000000 } : undefined);
+        } catch (err) {
+          showToast('Không thể khởi tạo trình quay video.');
+          return;
+        }
+
+        recordedChunks = [];
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          state.recording = false;
+          btnRecord.classList.remove('recording');
+          btnRecord.textContent = '🎥 Quay Video';
+          recBadge.classList.remove('active');
+
+          const ext = (mimeType.includes('mp4')) ? 'mp4' : 'webm';
+          const blob = new Blob(recordedChunks, { type: mimeType || 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `keo-ma-mochi-${Date.now()}.${ext}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showToast('Đã xuất video thành công! 🎬');
+        };
+
+        state.recording = true;
+        recStartTime = performance.now();
+        btnRecord.classList.add('recording');
+        btnRecord.textContent = '⏹ Dừng & Lưu';
+        recBadge.classList.add('active');
+        mediaRecorder.start(120);
+        showToast('Đang quay video 60fps... 🎥');
+      });
+
+      // ============================================================
+      // 10. UI EVENT WIRING
+      // ============================================================
+      document.querySelectorAll('[data-sample]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sample]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          drawSampleAvatar(btn.dataset.sample);
+          resetMesh(true);
+        });
+      });
+
+      document.getElementById('btnUpload').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadUserImage(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      document.querySelectorAll('#physicsModes [data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#physicsModes [data-mode]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.physicsMode = btn.dataset.mode;
+          const info = MODE_INFO[state.physicsMode];
+          modeBadge.textContent = info.badge;
+          modeHint.innerHTML = info.hint;
+        });
+      });
+
+      document.querySelectorAll('#cursorModes [data-cursor]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cursorModes [data-cursor]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.cursorMode = btn.dataset.cursor;
+          stageWrap.classList.toggle('custom-cursor', state.cursorMode !== 'none');
+        });
+      });
+
+      chkMirror.addEventListener('change', () => {
+        state.mirror = chkMirror.checked;
+      });
+
+      chkSculpt.addEventListener('change', () => {
+        state.sculpt = chkSculpt.checked;
+      });
+
+      btnSound.addEventListener('click', () => {
+        state.sound = !state.sound;
+        btnSound.textContent = state.sound ? '🔊 Âm thanh' : '🔇 Đã tắt tiếng';
+      });
+
+      btnReleaseSpring.addEventListener('click', releaseAllSprings);
+      btnDeflate.addEventListener('click', deflatePumped);
+      document.getElementById('btnReset').addEventListener('click', () => {
+        resetMesh(false);
+        playReleaseSound(0.6);
+      });
+
+      document.getElementById('btnQuickPinch').addEventListener('click', triggerQuickPinch);
+      document.getElementById('btnQuickBao').addEventListener('click', triggerQuickBao);
+      document.getElementById('btnQuickJelly').addEventListener('click', triggerQuickJelly);
+
+      // ============================================================
+      // 11. MAIN 60FPS ANIMATION LOOP
+      // ============================================================
+      drawSampleAvatar('mochi');
+      let lastTime = performance.now();
+
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.033);
+        lastTime = now;
+
+        stepPhysics(dt, now / 1000);
+        updateCursorSpring(dt);
+        renderWebGL();
+        renderOverlay();
+
+        if (state.recording) {
+          recCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+          recCtx.drawImage(glCanvas, 0, 0);
+          recCtx.drawImage(overlayCanvas, 0, 0);
+          updateRecTimer();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
